@@ -1,0 +1,367 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>JJDownloader - Download Videos from TikTok, Instagram, YouTube, Facebook</title>
+    <!-- Bootstrap 5 Dark Theme + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0f0f0f;
+            --card-dark: #1e1e1e;
+            --border-dark: #2c2c2c;
+            --accent-green: #00c853;
+            --accent-green-hover: #00e05a;
+            --text-muted: #aaa;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        .navbar {
+            background: rgba(0, 0, 0, 0.6) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-dark);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, #00c853, #69f0ae);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero-section {
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, #aaa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .card-main {
+            background: var(--card-dark);
+            border: 1px solid var(--border-dark);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .url-input {
+            background: #2a2a2a;
+            border: 1px solid #3a3a3a;
+            color: #fff;
+            border-radius: 50px;
+            padding: 0.9rem 1.5rem;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .url-input:focus {
+            background: #333;
+            border-color: var(--accent-green);
+            box-shadow: 0 0 0 0.2rem rgba(0,200,83,0.25);
+            color: #fff;
+        }
+        
+        .btn-download {
+            background: linear-gradient(45deg, #00c853, #00e05a);
+            border: none;
+            border-radius: 50px;
+            padding: 0.9rem 2rem;
+            font-weight: bold;
+            color: #000;
+            transition: transform 0.2s;
+        }
+        
+        .btn-download:hover {
+            transform: scale(1.02);
+            background: linear-gradient(45deg, #00e05a, #00ff6a);
+            color: #000;
+        }
+        
+        .btn-save {
+            background: linear-gradient(45deg, #2e7d32, #00c853);
+            border: none;
+            border-radius: 50px;
+            padding: 0.8rem 1.5rem;
+            font-weight: bold;
+            color: white;
+            transition: all 0.2s;
+        }
+        
+        .btn-save:hover {
+            background: linear-gradient(45deg, #00c853, #69f0ae);
+            color: #000;
+            transform: translateY(-2px);
+        }
+        
+        .preview-card {
+            background: #252525;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 2rem;
+            border: 1px solid var(--border-dark);
+            transition: all 0.3s;
+        }
+        
+        .preview-img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-dark);
+        }
+        
+        .spinner-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .alert-custom {
+            border-radius: 15px;
+            background: rgba(255,75,75,0.1);
+            border-left: 4px solid #ff4d4d;
+            color: #ff9999;
+        }
+        
+        .support-badge {
+            background: #2c2c2c;
+            border-radius: 30px;
+            padding: 0.3rem 1rem;
+            font-size: 0.8rem;
+            margin: 0 0.2rem;
+            display: inline-block;
+        }
+        
+        footer {
+            margin-top: 4rem;
+            padding: 1.5rem;
+            text-align: center;
+            border-top: 1px solid var(--border-dark);
+            color: var(--text-muted);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            .card-main {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Adsterra Ad Placeholder - Top Banner -->
+    <!-- Adsterra Ad Unit: 728x90 Banner -->
+    <div class="text-center my-2" style="min-height: 90px;">
+        <!-- Banner ad space for Adsterra -->
+        <div id="adsterra-banner" style="display: flex; justify-content: center; align-items: center; background: rgba(0,0,0,0.2); border-radius: 8px; margin: 0 auto; width: 100%; max-width: 728px;">
+            <!-- Adsterra Banner Code will be placed here -->
+        </div>
+    </div>
+
+    <nav class="navbar navbar-dark">
+        <div class="container">
+            <span class="navbar-brand mx-auto">
+                <i class="fas fa-download me-2"></i>JJDownloader
+            </span>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 900px;">
+        <div class="hero-section">
+            <h1 class="hero-title">Download Videos Instantly</h1>
+            <p class="text-muted">TikTok (No Watermark) • Instagram • YouTube • Facebook</p>
+            <div>
+                <span class="support-badge"><i class="fab fa-tiktok"></i> TikTok</span>
+                <span class="support-badge"><i class="fab fa-instagram"></i> Instagram</span>
+                <span class="support-badge"><i class="fab fa-youtube"></i> YouTube</span>
+                <span class="support-badge"><i class="fab fa-facebook"></i> Facebook</span>
+            </div>
+        </div>
+
+        <div class="card-main">
+            <div class="mb-4">
+                <label class="form-label fw-bold">Paste Video Link Here</label>
+                <div class="input-group">
+                    <input type="text" id="videoUrl" class="form-control url-input" placeholder="https://www.tiktok.com/@user/video/123456789...">
+                    <button id="downloadBtn" class="btn btn-download ms-2">
+                        <i class="fas fa-search me-2"></i>Extract Video
+                    </button>
+                </div>
+                <small class="text-muted mt-2 d-block">Supports TikTok, Instagram Reels/Posts, YouTube, Facebook videos</small>
+            </div>
+
+            <!-- Preview Section (Hidden initially) -->
+            <div id="previewSection" style="display: none;">
+                <div class="preview-card">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            <img id="thumbnailImg" class="preview-img" src="" alt="Thumbnail">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="p-3">
+                                <h5 id="videoTitle" class="fw-bold"></h5>
+                                <p class="text-muted small"><i class="fas fa-check-circle text-success"></i> Ready to save</p>
+                                <a id="saveBtn" href="#" class="btn btn-save mt-2">
+                                    <i class="fas fa-save me-2"></i>Save Video (No Watermark)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="errorAlert" style="display: none;" class="alert alert-custom mt-3">
+                <i class="fas fa-exclamation-triangle me-2"></i> <span id="errorMsg"></span>
+            </div>
+        </div>
+
+        <!-- Adsterra Ad Placeholder - Native/Infeed -->
+        <!-- Adsterra Ad Unit: Responsive -->
+        <div class="my-4 text-center" style="min-height: 250px;">
+            <div id="adsterra-native" style="background: rgba(255,255,255,0.05); border-radius: 12px; padding: 10px;">
+                <!-- Native Ad Code for Adsterra will be placed here -->
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <i class="fas fa-shield-alt text-muted"></i>
+            <small class="text-muted"> Fast proxy download • No watermark on TikTok • Works worldwide</small>
+        </div>
+    </div>
+
+    <!-- Adsterra Sticky Footer Ad Placeholder -->
+    <!-- Adsterra Ad Unit: Sticky Footer (320x50 or 728x90) -->
+    <div id="adsterra-sticky" style="position: fixed; bottom: 0; left: 0; right: 0; background: #111; text-align: center; z-index: 1000; border-top: 1px solid #333; padding: 5px;">
+        <!-- Sticky Footer Ad Code will be inserted here -->
+        <div style="font-size: 10px; color: #666;">Advertisement</div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 JJDownloader | Instant video saver | All trademarks belong to their owners</p>
+    </footer>
+
+    <script>
+        const downloadBtn = document.getElementById('downloadBtn');
+        const videoUrlInput = document.getElementById('videoUrl');
+        const previewSection = document.getElementById('previewSection');
+        const thumbnailImg = document.getElementById('thumbnailImg');
+        const videoTitle = document.getElementById('videoTitle');
+        const saveBtn = document.getElementById('saveBtn');
+        const errorAlert = document.getElementById('errorAlert');
+        const errorMsg = document.getElementById('errorMsg');
+
+        // Loading overlay
+        let loadingDiv = null;
+        
+        function showLoading() {
+            if (loadingDiv) return;
+            loadingDiv = document.createElement('div');
+            loadingDiv.className = 'spinner-overlay';
+            loadingDiv.innerHTML = `
+                <div class="text-center">
+                    <div class="spinner-border text-success mb-3" style="width: 3rem; height: 3rem;" role="status"></div>
+                    <h5>Fetching video details...</h5>
+                    <p class="text-muted">Please wait, this may take a few seconds</p>
+                </div>
+            `;
+            document.body.appendChild(loadingDiv);
+        }
+        
+        function hideLoading() {
+            if (loadingDiv) {
+                loadingDiv.remove();
+                loadingDiv = null;
+            }
+        }
+        
+        function showError(message) {
+            errorMsg.innerText = message;
+            errorAlert.style.display = 'block';
+            previewSection.style.display = 'none';
+            setTimeout(() => {
+                errorAlert.style.display = 'none';
+            }, 6000);
+        }
+        
+        downloadBtn.addEventListener('click', async () => {
+            const url = videoUrlInput.value.trim();
+            if (!url) {
+                showError('Please enter a valid video URL');
+                return;
+            }
+            
+            // Hide previous preview and error
+            previewSection.style.display = 'none';
+            errorAlert.style.display = 'none';
+            showLoading();
+            
+            try {
+                const response = await fetch('/extract', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: url })
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok || data.error) {
+                    throw new Error(data.error || 'Failed to extract video');
+                }
+                
+                // Populate preview
+                videoTitle.innerText = data.title;
+                thumbnailImg.src = data.thumbnail || 'https://via.placeholder.com/300x200?text=No+Thumbnail';
+                // Set the download link to proxy endpoint
+                // We'll construct proxy URL manually for safety
+                const proxyUrl = `/proxy_download?video_url=${encodeURIComponent(data.video_url)}&filename=${encodeURIComponent(data.filename)}`;
+                saveBtn.href = proxyUrl;
+                
+                previewSection.style.display = 'block';
+                
+            } catch (err) {
+                console.error(err);
+                showError(err.message || 'An error occurred. Check link or try again.');
+            } finally {
+                hideLoading();
+            }
+        });
+        
+        // Allow Enter key press
+        videoUrlInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                downloadBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
