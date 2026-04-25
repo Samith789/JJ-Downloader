@@ -1,0 +1,4 @@
+requirements.txt
+Flask==2.3.3
+yt-dlp==2024.11.18
+requests==2.31.0
